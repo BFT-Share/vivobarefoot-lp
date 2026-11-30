@@ -1860,3 +1860,10 @@ button.line-float {
   display: block;
   margin: 6px auto 0;
 }
+
+.iq-optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
