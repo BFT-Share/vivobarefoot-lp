@@ -30,8 +30,15 @@ export const NOT_SURE = 'Not sure';
 export const REQUESTS = ['Check stock', 'Reserve to try in store', 'Size advice', 'Price & promotion'];
 export const VISITS = ['Today', 'This week', 'Not decided'];
 
-export function buildMessage(items, { requests = [], visit = '' } = {}) {
-  const lines = [];
+// The opening line is in the customer's chosen language so staff can tell who
+// they're talking to; the rest stays in English for the store.
+export const LANGS = {
+  English: "I'd like to ask about the following items.",
+  'ไทย (Thai)': 'ต้องการสอบถามสินค้าต่อไปนี้',
+};
+
+export function buildMessage(items, { requests = [], visit = '', lang = '' } = {}) {
+  const lines = LANGS[lang] ? [LANGS[lang], ''] : [];
   items.forEach((it, i) => {
     lines.push(`${i + 1}) ${it.name} — ${it.colour} (${GLABEL[it.g]})`);
     lines.push(`   Size: ${it.size ? (it.size === NOT_SURE ? NOT_SURE : `EU ${it.size}`) : NOT_SURE}`);

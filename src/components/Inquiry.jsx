@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Modal from './Modal';
 import { STORE } from '../lib/nav';
 import { useInquiry } from '../lib/inquiryStore';
-import { GLABEL, NOT_SURE, REQUESTS, VISITS, buildMessage, lineMessageUrl, sizesFor } from '../lib/inquiry';
+import { GLABEL, LANGS, NOT_SURE, REQUESTS, VISITS, buildMessage, lineMessageUrl, sizesFor } from '../lib/inquiry';
 
 // Add / remove one colourway (in one gender's size) from the LINE inquiry list.
 export function AskButton({ model, item, className = '' }) {
@@ -50,9 +50,10 @@ export function InquirySheet() {
   const { items, remove, setSize, clear, open, setOpen } = useInquiry();
   const [requests, setRequests] = useState(['Check stock']);
   const [visit, setVisit] = useState('');
+  const [lang, setLang] = useState('');
   const close = () => setOpen(false);
 
-  const url = lineMessageUrl(buildMessage(items, { requests, visit }));
+  const url = lineMessageUrl(buildMessage(items, { requests, visit, lang }));
 
   return (
     <Modal open={open && items.length > 0} onClose={close} label="Ask on LINE">
@@ -95,9 +96,18 @@ export function InquirySheet() {
         </p>
         <Chips label="Visit" options={VISITS} value={visit} onChange={setVisit} />
 
-        <a className="iq-send" href={url} target="_blank" rel="noopener noreferrer">
-          Send on LINE
-        </a>
+        <p className="iq-label">Message language</p>
+        <Chips label="Message language" options={Object.keys(LANGS)} value={lang} onChange={setLang} />
+
+        {lang ? (
+          <a className="iq-send" href={url} target="_blank" rel="noopener noreferrer">
+            Send on LINE
+          </a>
+        ) : (
+          <button type="button" className="iq-send" disabled>
+            Choose a language to send
+          </button>
+        )}
         <p className="iq-foot">
           LINE didn't open?{' '}
           <a href={STORE.lineUrl} target="_blank" rel="noopener noreferrer">
