@@ -129,3 +129,11 @@
   .lu-stats { gap: 18px; }
   .lu-grid { grid-template-columns: 1fr; }
 }
+
+/* LINE inquiry button on cards / detail */
+.lu-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lu-actions .lu-more { margin-top: 0; }
+.iq-ask { border: 1px solid #06c755; background: #06c755; color: #fff !important; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.iq-ask:hover { background: #05a948; border-color: #05a948; }
+.iq-ask.is-added { background: #e7f8ee; color: #04833a !important; border-color: #06c755; }
+.iq-ask--wide { align-self: flex-start; padding: 9px 16px; font-size: 14px; }
