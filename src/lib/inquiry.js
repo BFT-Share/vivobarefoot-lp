@@ -11,15 +11,34 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i
 export const SIZES = {
   M: range(40, 46),
   W: range(36, 41),
-  K: range(24, 35),
+  K: range(25, 38),
 };
+
+// Kids models are sized by age group, which is part of the model name.
+const KIDS_SIZES = [
+  [/PRESCHOOL/i, range(25, 29)],
+  [/JUNIORS?/i, range(35, 38)],
+  [/KIDS/i, range(30, 34)],
+];
+
+export function sizesFor(name, g) {
+  if (g === 'K') return KIDS_SIZES.find(([re]) => re.test(name))?.[1] || SIZES.K;
+  return SIZES[g] || [];
+}
 export const NOT_SURE = 'Not sure';
 
 export const REQUESTS = ['Check stock', 'Reserve to try in store', 'Size advice', 'Price & promotion'];
 export const VISITS = ['Today', 'This week', 'Not decided'];
 
-export function buildMessage(items, { requests = [], visit = '' } = {}) {
-  const lines = [];
+// The opening line is in the customer's chosen language so staff can tell who
+// they're talking to; the rest stays in English for the store.
+export const LANGS = {
+  English: "I'd like to ask about the following items.",
+  'ไทย (Thai)': 'ต้องการสอบถามสินค้าต่อไปนี้',
+};
+
+export function buildMessage(items, { requests = [], visit = '', lang = '' } = {}) {
+  const lines = LANGS[lang] ? [LANGS[lang], ''] : [];
   items.forEach((it, i) => {
     lines.push(`${i + 1}) ${it.name} — ${it.colour} (${GLABEL[it.g]})`);
     lines.push(`   Size: ${it.size ? (it.size === NOT_SURE ? NOT_SURE : `EU ${it.size}`) : NOT_SURE}`);
