@@ -90,7 +90,9 @@ export function InquirySheet() {
         <p className="iq-label">I'd like to</p>
         <Chips label="Request" options={REQUESTS} value={requests} onChange={setRequests} multi />
 
-        <p className="iq-label">Planning to visit</p>
+        <p className="iq-label">
+          Planning to visit <span className="iq-optional">(optional)</span>
+        </p>
         <Chips label="Visit" options={VISITS} value={visit} onChange={setVisit} />
 
         <a className="iq-send" href={url} target="_blank" rel="noopener noreferrer">

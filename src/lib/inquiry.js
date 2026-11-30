@@ -19,7 +19,7 @@ export const REQUESTS = ['Check stock', 'Reserve to try in store', 'Size advice'
 export const VISITS = ['Today', 'This week', 'Not decided'];
 
 export function buildMessage(items, { requests = [], visit = '' } = {}) {
-  const lines = ["Hi Barefootinc! I'd like to ask about:", ''];
+  const lines = [];
   items.forEach((it, i) => {
     lines.push(`${i + 1}) ${it.name} — ${it.colour} (${GLABEL[it.g]})`);
     lines.push(`   Size: ${it.size ? (it.size === NOT_SURE ? NOT_SURE : `EU ${it.size}`) : NOT_SURE}`);
