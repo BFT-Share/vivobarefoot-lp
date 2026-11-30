@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { STORE } from '../lib/nav';
 import { useInquiry } from '../lib/inquiryStore';
 import { InquirySheet } from './Inquiry';
@@ -14,18 +15,40 @@ const LineIcon = () => (
   </svg>
 );
 
-// Floating LINE button, as on the K Village store LP. Once the customer has
-// added items to the inquiry list it becomes the "send on LINE" bar.
+// Floating LINE icon, as on the K Village store LP. Once the customer has
+// added items to the inquiry list it opens the "send on LINE" sheet instead,
+// with the item count as a badge. It gives a little head shake whenever the
+// page scrolls, to catch the eye without moving out of the corner.
+function useScrollWiggle() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const onScroll = () => {
+      const el = ref.current;
+      if (el && !el.classList.contains('is-wiggle')) el.classList.add('is-wiggle');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const onAnimationEnd = (e) => e.currentTarget.classList.remove('is-wiggle');
+  return { ref, onAnimationEnd };
+}
+
 export default function LineButton() {
   const { items, setOpen } = useInquiry();
+  const wiggle = useScrollWiggle();
 
   if (items.length) {
     return (
       <>
-        <button type="button" className="line-float line-float--inquiry" onClick={() => setOpen(true)}>
+        <button
+          type="button"
+          className="line-float line-float--inquiry"
+          onClick={() => setOpen(true)}
+          aria-label={`Ask on LINE about ${items.length} item${items.length === 1 ? '' : 's'}`}
+          {...wiggle}
+        >
           <LineIcon />
           <span className="line-float__count">{items.length}</span>
-          <span className="line-float__text">Ask on LINE</span>
         </button>
         <InquirySheet />
       </>
@@ -39,9 +62,9 @@ export default function LineButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Add our K Village store on LINE"
+      {...wiggle}
     >
       <LineIcon />
-      <span>Add LINE friend</span>
     </a>
   );
 }

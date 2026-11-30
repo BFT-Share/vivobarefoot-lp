@@ -258,16 +258,13 @@
   right: 20px;
   bottom: 20px;
   z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px 12px 14px;
-  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
   background: #06c755;
   color: var(--white);
-  font-family: var(--font-display);
-  font-size: 15px;
-  letter-spacing: 0.02em;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   transition: transform var(--t-fast);
 }
@@ -277,16 +274,33 @@
 }
 
 .line-float svg {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
+}
+
+/* a quick head shake, replayed whenever the page scrolls */
+.line-float.is-wiggle {
+  animation: lineWiggle 0.7s ease-in-out;
+}
+
+@keyframes lineWiggle {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-14deg); }
+  35% { transform: rotate(12deg); }
+  55% { transform: rotate(-8deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-float.is-wiggle {
+    animation: none;
+  }
 }
 
 @media (max-width: 600px) {
-  .line-float span {
-    display: none;
-  }
   .line-float {
-    padding: 13px;
+    right: 16px;
+    bottom: 16px;
   }
 }
 
@@ -1687,26 +1701,21 @@ button.line-float {
 }
 
 .line-float__count {
-  display: inline-grid;
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
   place-items: center;
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
   border-radius: 999px;
+  border: 2px solid #06c755;
   background: var(--white);
   color: #06c755;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-}
-
-@media (max-width: 600px) {
-  /* keep the count and label visible on phones once the list has items */
-  .line-float--inquiry span {
-    display: inline-grid;
-  }
-  .line-float--inquiry {
-    padding: 12px 16px 12px 12px;
-  }
+  line-height: 1;
 }
 
 .iq {
