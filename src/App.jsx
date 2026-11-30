@@ -8,11 +8,12 @@ import Store from './components/Store';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import LineButton from './components/LineButton';
+import { InquiryProvider } from './lib/inquiryStore';
 import './App.css';
 
 export default function App() {
   return (
-    <>
+    <InquiryProvider>
       <Header />
       <main>
         <Hero />
@@ -25,6 +26,6 @@ export default function App() {
       </main>
       <Footer />
       <LineButton />
-    </>
+    </InquiryProvider>
   );
 }

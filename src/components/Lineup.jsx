@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LINEUP, LINEUP_TEXT as L } from '../data/lineup';
+import { AskButton } from './Inquiry';
 import './Lineup.css';
 
 // Ported from vivo-lineup-amber.vercel.app — the "In store" and "Coming soon" tabs
@@ -118,9 +119,12 @@ function Card({ m, rows, item, onSelect, onOpen }) {
         <SwatchRows rows={rows} cur={item} onSelect={onSelect} />
         <Selected item={item} />
         <Price cw={cur} />
-        <button className="lu-more" onClick={onOpen}>
-          {L.more}
-        </button>
+        <div className="lu-actions">
+          <button className="lu-more" onClick={onOpen}>
+            {L.more}
+          </button>
+          <AskButton model={m} item={item} />
+        </div>
       </div>
     </article>
   );
@@ -216,6 +220,7 @@ function Detail({ m, rows, item, onSelect, onClose }) {
             <h3>{m.name}</h3>
           </div>
           <Price cw={cur} />
+          <AskButton model={m} item={item} className="iq-ask--wide" />
           {m.tagline && (
             <p className="lu-lead">
               <b>{m.tagline}</b>
