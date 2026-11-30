@@ -34,7 +34,7 @@ export const VISITS = ['Today', 'This week', 'Not decided'];
 // they're talking to; the rest stays in English for the store.
 export const LANGS = {
   English: "I'd like to ask about the following items.",
-  'ไทย (Thai)': 'ต้องการสอบถามสินค้าต่อไปนี้',
+  'ไทย (Thai)': 'ขอสอบถามสินค้าค่ะ/ครับ',
 };
 
 export function buildMessage(items, { requests = [], visit = '', lang = '' } = {}) {
