@@ -48,6 +48,7 @@ export default function LineButton() {
           {...wiggle}
         >
           <LineIcon />
+          <span className="line-float__text">Send inquiry</span>
           <span className="line-float__count">{items.length}</span>
         </button>
         <InquirySheet />

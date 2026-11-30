@@ -1700,22 +1700,54 @@ button.line-float {
   cursor: pointer;
 }
 
+/* with items in the list, the round icon widens into a labelled pill so it
+   reads as "tap here to send" rather than a bare number */
+.line-float--inquiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.line-float--inquiry svg {
+  width: 30px;
+  height: 30px;
+}
+
+.line-float__text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
 .line-float__count {
-  position: absolute;
-  top: -4px;
-  right: -4px;
   display: grid;
   place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
   border-radius: 999px;
-  border: 2px solid #06c755;
   background: var(--white);
   color: #06c755;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1;
+}
+
+/* a wide pill swings less than the round icon */
+.line-float--inquiry.is-wiggle {
+  animation-name: lineWiggleWide;
+}
+
+@keyframes lineWiggleWide {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-5deg); }
+  35% { transform: rotate(4deg); }
+  55% { transform: rotate(-3deg); }
+  75% { transform: rotate(1.5deg); }
 }
 
 .iq {
