@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Modal from './Modal';
 import { STORE } from '../lib/nav';
 import { useInquiry } from '../lib/inquiryStore';
-import { GLABEL, NOT_SURE, REQUESTS, SIZES, VISITS, buildMessage, lineMessageUrl } from '../lib/inquiry';
+import { GLABEL, NOT_SURE, REQUESTS, VISITS, buildMessage, lineMessageUrl, sizesFor } from '../lib/inquiry';
 
 // Add / remove one colourway (in one gender's size) from the LINE inquiry list.
 export function AskButton({ model, item, className = '' }) {
@@ -79,7 +79,7 @@ export function InquirySheet() {
               <p className="iq-label">Size (EU)</p>
               <Chips
                 label={`${it.name} size`}
-                options={[...(SIZES[it.g] || []), NOT_SURE]}
+                options={[...sizesFor(it.name, it.g), NOT_SURE]}
                 value={it.size}
                 onChange={(v) => setSize(it.code, v)}
               />
