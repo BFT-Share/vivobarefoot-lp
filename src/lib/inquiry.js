@@ -6,11 +6,11 @@ import { STORE } from './nav';
 
 export const GLABEL = { M: "Men's", W: "Women's", K: 'Kids' };
 
-// No per-size stock data, so these are the general EU ranges per gender.
+// No per-size stock data, so these are the EU sizes the store usually carries.
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
 export const SIZES = {
-  M: range(39, 47),
-  W: range(35, 42),
+  M: range(40, 46),
+  W: range(36, 41),
   K: range(24, 35),
 };
 export const NOT_SURE = 'Not sure';
