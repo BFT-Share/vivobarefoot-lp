@@ -1,14 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 // The inquiry list (models the customer wants to ask about on LINE).
-// Kept in localStorage so it survives a reload; storage can be unavailable
-// (private mode, blocked site data), so every access is guarded.
+// Kept in sessionStorage: it survives a reload in the same tab, but every new
+// visit starts with an empty list. Storage can be unavailable (private mode,
+// blocked site data), so every access is guarded.
 const KEY = 'vivo-inquiry-v1';
 const Ctx = createContext(null);
 
 function load() {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) || '[]');
+    // Lists saved by the earlier localStorage version would otherwise stay forever.
+    localStorage.removeItem(KEY);
+  } catch {
+    /* ignore */
+  }
+  try {
+    const v = JSON.parse(sessionStorage.getItem(KEY) || '[]');
     return Array.isArray(v) ? v : [];
   } catch {
     return [];
@@ -21,7 +28,7 @@ export function InquiryProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(items));
+      sessionStorage.setItem(KEY, JSON.stringify(items));
     } catch {
       /* storage unavailable: list just won't persist */
     }
