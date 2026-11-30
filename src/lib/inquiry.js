@@ -43,6 +43,8 @@ export function buildMessage(items, { requests = [], visit = '', lang = '' } = {
     lines.push(`${i + 1}) ${it.name} — ${it.colour} (${GLABEL[it.g]})`);
     lines.push(`   Size: ${it.size ? (it.size === NOT_SURE ? NOT_SURE : `EU ${it.size}`) : NOT_SURE}`);
     lines.push(`   Code: ${it.code}`);
+    // LINE's prefilled message is text only, so the photo goes in as a link.
+    if (it.img) lines.push(`   Photo: ${new URL(it.img, window.location.origin).href}`);
   });
   lines.push('');
   if (requests.length) lines.push(`Request: ${requests.join(', ')}`);
