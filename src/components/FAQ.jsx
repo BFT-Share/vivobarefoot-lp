@@ -12,7 +12,7 @@ const ITEMS = [
   },
   {
     q: 'What size should I buy?',
-    a: 'Barefoot sizing rarely matches your usual size, and it varies by model. Measure both feet from heel to longest toe and compare against the chart — then add roughly a thumb’s width of room. Better still, come to the store in K Village and we will measure you and fit you properly. It takes about fifteen minutes and saves a return.',
+    a: 'Barefoot sizing rarely matches your usual size, and it varies by model. Measure both feet from heel to longest toe and compare against the chart — then add roughly a thumb’s width of room. Better still, come to the store at K Village or Central Ladprao and we will measure you and fit you properly. It takes about fifteen minutes and saves a return.',
     sizeChart: true,
   },
   {
@@ -20,8 +20,8 @@ const ITEMS = [
     a: 'Yes. Primus Lite and Motus Strength are built for functional fitness, strength training and road running, and Primus Trail for off-road. Ground feedback improves your movement skill and ankle strength — just build the volume up gradually.',
   },
   {
-    q: 'Can I try VIVOBAREFOOT on in Bangkok?',
-    a: 'Yes. Our store at K Village, Sukhumvit 26, is the official VIVOBAREFOOT store in Thailand. A selected range is in stock to try on, seven days a week — the Lineup above shows what is on the shelf.',
+    q: 'Where can I try VIVOBAREFOOT on in Bangkok?',
+    a: 'Yes. We carry VIVOBAREFOOT at two Barefootinc stores in Bangkok: our flagship at K Village, Sukhumvit 26, and Central Ladprao on the 3rd floor. Both are open seven days a week — switch store in the Lineup above to see what is on the shelf at each.',
   },
 ];
 

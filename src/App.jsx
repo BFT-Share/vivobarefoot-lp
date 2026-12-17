@@ -10,24 +10,27 @@ import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import LineButton from './components/LineButton';
 import { InquiryProvider } from './lib/inquiryStore';
+import { StoreProvider } from './lib/currentStore';
 import './App.css';
 
 export default function App() {
   return (
-    <InquiryProvider>
-      <Header />
-      <main>
-        <Hero />
-        <Lineup />
-        <Activity />
-        <Benefits />
-        <FitFeelFlex />
-        <Store />
-        <FAQ />
-      </main>
-      <Footer />
-      <LineButton />
-      <Analytics />
-    </InquiryProvider>
+    <StoreProvider>
+      <InquiryProvider>
+        <Header />
+        <main>
+          <Hero />
+          <Lineup />
+          <Activity />
+          <Benefits />
+          <FitFeelFlex />
+          <Store />
+          <FAQ />
+        </main>
+        <Footer />
+        <LineButton />
+        <Analytics />
+      </InquiryProvider>
+    </StoreProvider>
   );
 }

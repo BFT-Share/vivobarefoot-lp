@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LINEUP, LINEUP_TEXT as L } from '../data/lineup';
+import { STOCK_AS_OF, sizesAt, stockAt } from '../data/stock';
+import { StoreSwitch, useStore } from '../lib/currentStore';
 import { AskButton } from './Inquiry';
 import './Lineup.css';
 
@@ -17,7 +19,12 @@ const GENDERS = [
 ];
 const KIND = { stock: 'r' };
 const NOTE =
-  "Every model and colour below is in stock. Colours are listed separately for men's and women's sizes — tap a colour to see it. Prices are list prices in Thai baht.";
+  "Only what is on the shelf at the store you pick is listed. Colours are listed separately for men's and women's sizes — tap a colour to see it, and the sizes we have left. Prices are list prices in Thai baht.";
+const asOf = new Date(STOCK_AS_OF).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
 
 const fmt = (n) => n.toLocaleString('en-US');
 const gMatch = (cg, g) => g === 'all' || cg === g || (cg === 'MW' && (g === 'W' || g === 'M'));
@@ -30,15 +37,16 @@ function codeFor(cw, g) {
   return cw.g === g ? cw.codes[0] : null;
 }
 
-// Colourways split into one row per gender: [{ g, items: [{ cw, g, code }] }]
-function genderRows(cws, filter = 'all') {
+// Colourways split into one row per gender: [{ g, items: [{ cw, g, code }] }].
+// `keep` drops the sizes a store does not have on the shelf.
+function genderRows(cws, filter = 'all', keep = () => true) {
   return ['M', 'W', 'K']
     .filter((g) => filter === 'all' || filter === g)
     .map((g) => ({
       g,
       items: cws.flatMap((cw) => {
         const code = codeFor(cw, g);
-        return code ? [{ cw, g, code }] : [];
+        return code && keep(code) ? [{ cw, g, code }] : [];
       }),
     }))
     .filter((r) => r.items.length);
@@ -106,7 +114,19 @@ function Price({ cw }) {
   );
 }
 
-function Card({ m, rows, item, onSelect, onOpen }) {
+// EU sizes of the selected colourway still on the shelf at the chosen store.
+function Sizes({ code, storeId }) {
+  const sizes = sizesAt(code, storeId);
+  if (!sizes.length) return null;
+  return (
+    <p className="lu-sizes">
+      <span className="lu-sizes__label">On the shelf</span>
+      <span className="lu-sizes__list">{sizes.map((s) => `EU ${s}`).join(' · ')}</span>
+    </p>
+  );
+}
+
+function Card({ m, rows, item, onSelect, onOpen, storeId }) {
   const cur = item.cw;
   return (
     <article className="lu-card">
@@ -119,6 +139,7 @@ function Card({ m, rows, item, onSelect, onOpen }) {
         <SwatchRows rows={rows} cur={item} onSelect={onSelect} />
         <Selected item={item} />
         <Price cw={cur} />
+        <Sizes code={item.code} storeId={storeId} />
         <div className="lu-actions">
           <button className="lu-more" onClick={onOpen}>
             {L.more}
@@ -151,7 +172,7 @@ function RangeList({ rows, want }) {
   );
 }
 
-function Detail({ m, rows, item, onSelect, onClose }) {
+function Detail({ m, rows, item, onSelect, onClose, storeId, storeName }) {
   const cur = item.cw;
   const ref = useRef(null);
   const [img, setImg] = useState(0);
@@ -220,6 +241,8 @@ function Detail({ m, rows, item, onSelect, onClose }) {
             <h3>{m.name}</h3>
           </div>
           <Price cw={cur} />
+          <Sizes code={item.code} storeId={storeId} />
+          <p className="lu-muted lu-small">At {storeName}, {asOf}</p>
           <AskButton model={m} item={item} className="iq-ask--wide" />
           {m.tagline && (
             <p className="lu-lead">
@@ -287,6 +310,8 @@ export default function Lineup() {
   const [sel, setSel] = useState({}); // model name -> selected colourway code
   const [openName, setOpenName] = useState(null);
   const listRef = useRef(null);
+  const { id: storeId, store } = useStore();
+  const inStore = (code) => stockAt(code, storeId) > 0;
 
   // Filtering while scrolled down the list leaves the viewport on similar-looking
   // cards, so bring the top of the filtered list up under the sticky filter bar.
@@ -304,20 +329,42 @@ export default function Lineup() {
     });
   };
 
+  // Models and colours actually on the shelf at the chosen store.
+  const carried = useMemo(
+    () =>
+      LINEUP.map((m) => ({
+        ...m,
+        cw: m.cw.filter((cw) => cw.codes.some((code) => stockAt(code, storeId) > 0)),
+      })).filter((m) => m.cw.length),
+    [storeId],
+  );
+
   const stats = useMemo(() => {
-    const ps = LINEUP.flatMap((m) => m.cw.map((c) => c.price)).filter((p) => p != null);
+    const ps = carried.flatMap((m) => m.cw.map((c) => c.price)).filter((p) => p != null);
+    const pairs = carried.reduce(
+      (a, m) => a + m.cw.reduce((b, c) => b + c.codes.reduce((t, code) => t + stockAt(code, storeId), 0), 0),
+      0,
+    );
     return {
-      m: LINEUP.length,
-      c: LINEUP.reduce((a, m) => a + m.cw.length, 0),
-      lo: Math.min(...ps),
-      hi: Math.max(...ps),
+      m: carried.length,
+      c: carried.reduce((a, m) => a + m.cw.length, 0),
+      pairs,
+      lo: ps.length ? Math.min(...ps) : 0,
+      hi: ps.length ? Math.max(...ps) : 0,
     };
-  }, []);
+  }, [carried, storeId]);
 
   const groups = useMemo(() => {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const match = (m, cw) => {
       if (!gMatch(cw.g, g)) return false;
+      // The colour must exist in the gender the visitor asked for, at this store.
+      const anyGender = ['M', 'W', 'K'].some((gg) => {
+        if (g !== 'all' && g !== gg) return false;
+        const code = codeFor(cw, gg);
+        return code && stockAt(code, storeId) > 0;
+      });
+      if (!anyGender) return false;
       if (!words.length) return true;
       const hay = [m.name, cw.colour, cw.code, cw.g === 'MW' ? "men women men's women's" : `${L.g[cw.g]} ${GLABEL[cw.g]}`]
         .join(' ')
@@ -326,23 +373,25 @@ export default function Lineup() {
     };
     return CATS.map((c) => ({
       cat: c,
-      items: LINEUP.filter((m) => m.cat === c)
+      items: carried
+        .filter((m) => m.cat === c)
         .map((m) => ({ m, cws: m.cw.filter((cw) => match(m, cw)) }))
         .filter((x) => x.cws.length),
     })).filter((x) => x.items.length);
-  }, [g, q]);
+  }, [carried, g, q, storeId]);
 
   const nM = groups.reduce((a, x) => a + x.items.length, 0);
   const nC = groups.reduce((a, x) => a + x.items.reduce((b, i) => b + i.cws.length, 0), 0);
   const pick = (name, it) => setSel((s) => ({ ...s, [name]: { code: it.cw.code, g: it.g } }));
-  const openModel = openName && LINEUP.find((m) => m.name === openName);
+  const openModel = openName && carried.find((m) => m.name === openName);
+  const openRows = openModel && genderRows(openModel.cw, 'all', inStore);
 
   return (
     <section className="section lu" id="lineup">
       <div className="container">
         <header className="lu-top">
           <div>
-            <p className="lu-eyebrow">In stock now · K Village, Bangkok</p>
+            <p className="lu-eyebrow">In stock now · {store.name}, Bangkok</p>
             <h2 className="h-section">Lineup</h2>
             <p className="lu-tabnote">{NOTE}</p>
           </div>
@@ -356,6 +405,10 @@ export default function Lineup() {
               <span>{L.stColours}</span>
             </div>
             <div className="lu-stat">
+              <b>{stats.pairs}</b>
+              <span>pairs on the shelf</span>
+            </div>
+            <div className="lu-stat">
               <b>
                 ฿{fmt(stats.lo)}–{fmt(stats.hi)}
               </b>
@@ -363,6 +416,14 @@ export default function Lineup() {
             </div>
           </div>
         </header>
+
+        <div className="lu-storebar">
+          <StoreSwitch onPick={() => setOpenName(null)} />
+          <p className="lu-asof">
+            Stock at <b>{store.name}</b> as of {asOf}. Sizes move fast — message us on Line to
+            check before you travel.
+          </p>
+        </div>
 
         <div className="lu-bar" role="toolbar">
           <div className="lu-seg">
@@ -398,7 +459,7 @@ export default function Lineup() {
               </h3>
               <div className="lu-grid">
                 {items.map(({ m, cws }) => {
-                  const rows = genderRows(cws, g);
+                  const rows = genderRows(cws, g, inStore);
                   return (
                     <Card
                       key={m.name}
@@ -407,6 +468,7 @@ export default function Lineup() {
                       item={pickItem(rows, sel[m.name])}
                       onSelect={(it) => pick(m.name, it)}
                       onOpen={() => setOpenName(m.name)}
+                      storeId={storeId}
                     />
                   );
                 })}
@@ -419,13 +481,15 @@ export default function Lineup() {
         </div>
       </div>
 
-      {openModel && (
+      {openModel && openRows.length > 0 && (
         <Detail
           m={openModel}
-          rows={genderRows(openModel.cw)}
-          item={pickItem(genderRows(openModel.cw), sel[openModel.name])}
+          rows={openRows}
+          item={pickItem(openRows, sel[openModel.name])}
           onSelect={(it) => pick(openModel.name, it)}
           onClose={() => setOpenName(null)}
+          storeId={storeId}
+          storeName={store.name}
         />
       )}
     </section>

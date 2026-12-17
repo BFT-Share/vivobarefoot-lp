@@ -31,6 +31,18 @@
 .lu-stat b { display: block; font-family: var(--lu-display); font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .lu-stat span { font-size: 12px; color: var(--lu-muted); }
 
+/* Store switch + stock date, above the sticky filter bar */
+.lu-storebar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-bottom: 14px; }
+.lu-asof { margin: 0; font-size: 12.5px; color: var(--lu-muted); max-width: 520px; }
+.lu-storebar .storesw { background: var(--lu-sunk); }
+.lu-storebar .storesw button { color: var(--lu-muted); }
+.lu-storebar .storesw button[aria-pressed='true'] { background: var(--lu-ink); color: var(--lu-surface); }
+
+/* EU sizes still on the shelf for the selected colourway */
+.lu-sizes { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.lu-sizes__label { font-family: var(--lu-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--lu-muted); }
+.lu-sizes__list { font-family: var(--lu-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+
 .lu-bar { position: sticky; top: 92px; z-index: 5; background: var(--lu-bg); border-top: 2px solid var(--lu-ink); border-bottom: 1px solid var(--lu-line); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 .lu-seg { display: inline-flex; background: var(--lu-sunk); border-radius: 8px; padding: 3px; gap: 2px; }
 .lu-seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--lu-muted); white-space: nowrap; }

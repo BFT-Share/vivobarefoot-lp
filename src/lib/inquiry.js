@@ -37,7 +37,7 @@ export const LANGS = {
   'ไทย (Thai)': 'ขอสอบถามสินค้าค่ะ/ครับ',
 };
 
-export function buildMessage(items, { requests = [], visit = '', lang = '' } = {}) {
+export function buildMessage(items, { requests = [], visit = '', lang = '', store = '' } = {}) {
   const lines = LANGS[lang] ? [LANGS[lang], ''] : [];
   items.forEach((it, i) => {
     lines.push(`${i + 1}) ${it.name} — ${it.colour} (${GLABEL[it.g]})`);
@@ -46,6 +46,7 @@ export function buildMessage(items, { requests = [], visit = '', lang = '' } = {
     if (it.img) lines.push(`   Photo: ${new URL(it.img, window.location.origin).href}`);
   });
   lines.push('');
+  if (store) lines.push(`Store: ${store}`);
   if (requests.length) lines.push(`Request: ${requests.join(', ')}`);
   if (visit) lines.push(`Visit: ${visit}`);
   lines.push('(sent from website)');

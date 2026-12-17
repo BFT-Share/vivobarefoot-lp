@@ -38,7 +38,7 @@ export default function Header() {
         <p>
           <span>Vivobarefoot is now available in Thailand</span>
           <span className="announce__dash"> - </span>
-          <span className="announce__wrap">K Village, Sukhumvit 26, Bangkok</span>
+          <span className="announce__wrap">K Village &amp; Central Ladprao, Bangkok</span>
         </p>
       </div>
 
@@ -55,7 +55,7 @@ export default function Header() {
             <span className="header__rule" aria-hidden="true" />
             <span className="header__store">
               Available at
-              <b>K Village, Bangkok</b>
+              <b>K Village &amp; Central Ladprao</b>
             </span>
           </a>
 

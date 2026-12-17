@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Modal from './Modal';
 import { STORE } from '../lib/nav';
 import { useInquiry } from '../lib/inquiryStore';
+import { useStore } from '../lib/currentStore';
+import { sizesAt } from '../data/stock';
 import { GLABEL, LANGS, NOT_SURE, REQUESTS, VISITS, buildMessage, lineMessageUrl, sizesFor } from '../lib/inquiry';
 
 // Add / remove one colourway (in one gender's size) from the LINE inquiry list.
@@ -51,9 +53,10 @@ export function InquirySheet() {
   const [requests, setRequests] = useState(['Check stock']);
   const [visit, setVisit] = useState('');
   const [lang, setLang] = useState('');
+  const { store } = useStore();
   const close = () => setOpen(false);
 
-  const url = lineMessageUrl(buildMessage(items, { requests, visit, lang }));
+  const url = lineMessageUrl(buildMessage(items, { requests, visit, lang, store: store.name }));
 
   return (
     <Modal open={open && items.length > 0} onClose={close} label="Ask on LINE">
@@ -77,10 +80,20 @@ export function InquirySheet() {
                   Remove
                 </button>
               </div>
-              <p className="iq-label">Size (EU)</p>
+              <p className="iq-label">
+                Size (EU)
+                {sizesAt(it.code, store.id).length > 0 && (
+                  <span className="iq-optional"> on the shelf at {store.name}</span>
+                )}
+              </p>
               <Chips
                 label={`${it.name} size`}
-                options={[...sizesFor(it.name, it.g), NOT_SURE]}
+                options={[
+                  ...(sizesAt(it.code, store.id).length
+                    ? sizesAt(it.code, store.id)
+                    : sizesFor(it.name, it.g)),
+                  NOT_SURE,
+                ]}
                 value={it.size}
                 onChange={(v) => setSize(it.code, v)}
               />
