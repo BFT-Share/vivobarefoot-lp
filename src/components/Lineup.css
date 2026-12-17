@@ -34,25 +34,19 @@
 /* Store switch + stock date, above the sticky filter bar */
 .lu-asof { margin: 0 0 14px; font-size: 12.5px; line-height: 1.7; color: var(--lu-muted); max-width: 640px; }
 
-/* Which store carries a colourway — shown next to its list price. */
-.lu-at { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+/* Store badge — sits above the sizes that store still has. */
 .lu-at__tag {
-  font-family: var(--lu-mono); font-size: 10px; font-weight: 600;
+  display: inline-block;
+  font-family: var(--lu-mono); font-size: 10px; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
-  padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor;
+  padding: 4px 10px; border-radius: 999px; color: #fff;
 }
-.lu-at__tag--kv { color: #1d7a54; }
-.lu-at__tag--clp { color: #1668a8; }
+.lu-at__tag--kv { background: #1d7a54; }
+.lu-at__tag--clp { background: #1668a8; }
 
 /* EU sizes left, store by store. */
-.lu-shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.lu-shelf__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.lu-shelf__store {
-  font-family: var(--lu-mono); font-size: 10.5px; letter-spacing: .1em;
-  text-transform: uppercase; white-space: nowrap;
-}
-.lu-shelf__row--kv .lu-shelf__store { color: #1d7a54; }
-.lu-shelf__row--clp .lu-shelf__store { color: #1668a8; }
+.lu-shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lu-shelf__row { display: grid; justify-items: start; gap: 5px; }
 .lu-shelf__sizes { font-family: var(--lu-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
 
 /* EU sizes still on the shelf for the selected colourway */

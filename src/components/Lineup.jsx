@@ -99,47 +99,30 @@ function Img({ src, alt = '' }) {
   return src ? <img src={src} alt={alt} loading="lazy" /> : <span className="lu-ph">{L.noImg}</span>;
 }
 
-// Which of the two stores has this colourway, shown next to the list price.
-function StoreTags({ code }) {
-  const ids = storesWith(code);
-  if (!ids.length) return null;
-  return (
-    <span className="lu-at" aria-label={`In stock at ${ids.map((id) => storeById(id).name).join(' and ')}`}>
-      {ids.map((id) => (
-        <span key={id} className={`lu-at__tag lu-at__tag--${id}`}>
-          {storeById(id).short}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function Price({ cw, code }) {
+function Price({ cw }) {
   if (cw.price == null)
     return (
       <div className="lu-price">
         <span className="lu-now lu-tbd">{L.priceTBD}</span>
-        {code && <StoreTags code={code} />}
       </div>
     );
   return (
     <div className="lu-price">
       <span className="lu-now">฿{fmt(cw.price)}</span>
       <span className="lu-unit">{L.listPrice}</span>
-      {code && <StoreTags code={code} />}
     </div>
   );
 }
 
-// EU sizes still on the shelf, listed store by store.
+// EU sizes still on the shelf, under the badge of the store that has them.
 function StoreSizes({ code }) {
   const ids = storesWith(code);
   if (!ids.length) return null;
   return (
     <ul className="lu-shelf">
       {ids.map((id) => (
-        <li key={id} className={`lu-shelf__row lu-shelf__row--${id}`}>
-          <span className="lu-shelf__store">{storeById(id).name}</span>
+        <li key={id} className="lu-shelf__row">
+          <span className={`lu-at__tag lu-at__tag--${id}`}>{storeById(id).short}</span>
           <span className="lu-shelf__sizes">
             {sizesAt(code, id).map((v) => `EU ${v}`).join(' · ')}
           </span>
@@ -161,7 +144,7 @@ function Card({ m, rows, item, onSelect, onOpen }) {
         {m.tagline && <p className="lu-tag">{m.tagline}</p>}
         <SwatchRows rows={rows} cur={item} onSelect={onSelect} />
         <Selected item={item} />
-        <Price cw={cur} code={item.code} />
+        <Price cw={cur} />
         <StoreSizes code={item.code} />
         <div className="lu-actions">
           <button className="lu-more" onClick={onOpen}>
@@ -263,7 +246,7 @@ function Detail({ m, rows, item, onSelect, onClose }) {
             <div className="lu-eyebrow">{CATNAME[m.cat]}</div>
             <h3>{m.name}</h3>
           </div>
-          <Price cw={cur} code={item.code} />
+          <Price cw={cur} />
           <StoreSizes code={item.code} />
           <p className="lu-muted lu-small">On the shelf as of {asOf}</p>
           <AskButton model={m} item={item} className="iq-ask--wide" />
@@ -441,14 +424,14 @@ export default function Lineup() {
         </header>
 
         <p className="lu-asof">
-          Shelf stock as of {asOf}. Each colour is tagged{' '}
+          Shelf stock as of {asOf}. Sizes are listed under{' '}
           {STORES.map((s, i) => (
             <span key={s.id}>
               {i > 0 && ' or '}
               <span className={`lu-at__tag lu-at__tag--${s.id}`}>{s.short}</span>
             </span>
           ))}{' '}
-          for the store that has it. Sizes move fast — message us on Line to check before you
+          — the store that has them. Sizes move fast — message us on Line to check before you
           travel.
         </p>
 

@@ -66,9 +66,9 @@ export const STORES = [
       'Central Ladprao is connected to MRT Phahon Yothin and BTS Ha Yaek Lat Phrao. Take the lift to the 3rd floor and walk into the Department Store.',
     phone: '088-984-2485',
     phoneHref: 'tel:+66889842485',
-    maps: 'https://maps.app.goo.gl/4QKtHwxeguZ6b1PKA',
+    maps: 'https://maps.app.goo.gl/mKLEqB8ZZoYkF2t26',
     mapEmbed:
-      'https://www.google.com/maps?q=Central%20Plaza%20Ladprao&z=16&output=embed',
+      'https://www.google.com/maps?q=13.8171346,100.5615141&z=18&output=embed',
     hours: [
       { day: 'Sunday', time: '10:00 – 21:30' },
       { day: 'Monday', time: '10:00 – 21:30' },
@@ -79,6 +79,13 @@ export const STORES = [
       { day: 'Saturday', time: '10:00 – 21:30' },
     ],
     photos: [
+      {
+        key: 'front',
+        src: '/img/store-front-clp.jpg',
+        label: 'Store front',
+        ratio: 951 / 1233,
+        alt: 'Our counter on the 3rd floor of Central Ladprao, Bangkok',
+      },
       {
         key: 'map',
         src: '/img/store-map-clp.jpg',
