@@ -14,6 +14,7 @@ export const STORES = [
     id: 'kv',
     name: 'K Village',
     label: 'K Village',
+    short: 'K Village',
     full: 'Barefootinc Flagship Store',
     area: 'Sukhumvit 26',
     address:
@@ -56,7 +57,8 @@ export const STORES = [
     id: 'clp',
     name: 'Central Ladprao',
     label: 'Central Ladprao',
-    full: 'Barefootinc at Coollabo, Central Ladprao',
+    short: 'Central LP',
+    full: 'VIVOBAREFOOT is here — Central Ladprao, 3rd floor',
     area: 'Chatuchak',
     address:
       '3rd Floor, Central Ladprao (Department Store), 1693 Chatuchak, Bangkok 10900 — opposite the Central sign at the Department Store entrance, between the sports zone and the jewellery counters.',
@@ -66,7 +68,7 @@ export const STORES = [
     phoneHref: 'tel:+66889842485',
     maps: 'https://maps.app.goo.gl/4QKtHwxeguZ6b1PKA',
     mapEmbed:
-      'https://www.google.com/maps?q=Coollabo%20Central%20Ladprao%20Branch&z=17&output=embed',
+      'https://www.google.com/maps?q=Central%20Plaza%20Ladprao&z=16&output=embed',
     hours: [
       { day: 'Sunday', time: '10:00 – 21:30' },
       { day: 'Monday', time: '10:00 – 21:30' },
@@ -76,7 +78,15 @@ export const STORES = [
       { day: 'Friday', time: '10:00 – 21:30' },
       { day: 'Saturday', time: '10:00 – 21:30' },
     ],
-    photos: [],
+    photos: [
+      {
+        key: 'map',
+        src: '/img/store-map-clp.jpg',
+        label: 'Floor map',
+        ratio: 2000 / 1348,
+        alt: 'Central Ladprao 3rd floor plan showing where we are, opposite the Central sign',
+      },
+    ],
   },
 ];
 

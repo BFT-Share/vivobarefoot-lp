@@ -10,12 +10,10 @@ import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import LineButton from './components/LineButton';
 import { InquiryProvider } from './lib/inquiryStore';
-import { StoreProvider } from './lib/currentStore';
 import './App.css';
 
 export default function App() {
   return (
-    <StoreProvider>
       <InquiryProvider>
         <Header />
         <main>
@@ -31,6 +29,5 @@ export default function App() {
         <LineButton />
         <Analytics />
       </InquiryProvider>
-    </StoreProvider>
   );
 }

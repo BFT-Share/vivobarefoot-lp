@@ -39,16 +39,18 @@ npx vercel --prod --yes --scope shima-s-projects2
 |---|---|
 | `src/data/lineup.js` | Lineup の商品名・**価格**・カラー・性別・商品コード・説明。全取扱いカラーのカタログ |
 | `src/data/stock.js` | **店舗別の在庫**（商品コード → EUサイズ → 足数）。ここにある分だけが Lineup に出ます |
-| `src/data/stores.js` | 2店舗（K Village / Central Ladprao）の住所・営業時間・電話・行き方・地図、共通のLINE/SNS |
+| `src/data/stores.js` | 2店舗（K Village / Central Ladprao）の住所・営業時間・電話・行き方・地図・フロアマップ、共通のLINE/SNS |
 | `src/lib/nav.js` | ナビ項目と、旗艦店だけを指す箇所のための `STORE` / `HOURS` |
 | `src/components/` | 各セクション（Hero / Lineup / Store / LineButton / FAQ / Footer など） |
 | `src/App.css` | 全スタイル。デザイントークンは `src/index.css` |
-| `public/img/` | ヒーロー、タイル、サイズチャート、フロアマップ |
+| `public/img/` | ヒーロー、タイル、サイズチャート、フロアマップ（`store-map.jpg` = K Village / `store-map-clp.jpg` = Central Ladprao） |
 | `public/lineup/` | Lineup の商品写真。`<商品コード>_side/pair/back/inside.jpg` |
 
 ## 在庫の更新
 
-Lineup は「選んだ店舗の棚にある分」だけを出します。元データは Zort 連携の在庫ダッシュボード。
+Lineup は「どちらかの店舗の棚にある分」だけを出します。各カラーの定価の横に
+在庫のある店舗タグ（K Village / Central LP）が付き、その下に店舗ごとの残りサイズが並びます。
+元データは Zort 連携の在庫ダッシュボード。
 
 1. https://bft-stock.vercel.app/#vivo を開く（Vivo タブ）
 2. **K Village** 列と **Central LP** 列を、モデル / カラー / サイズごとに読む

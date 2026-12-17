@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LINEUP, LINEUP_TEXT as L } from '../data/lineup';
-import { STOCK_AS_OF, sizesAt, stockAt } from '../data/stock';
-import { StoreSwitch, useStore } from '../lib/currentStore';
+import { STOCK_AS_OF, inStock, pairsOf, sizesAt, storesWith } from '../data/stock';
+import { STORES, storeById } from '../data/stores';
 import { AskButton } from './Inquiry';
 import './Lineup.css';
 
@@ -19,7 +19,7 @@ const GENDERS = [
 ];
 const KIND = { stock: 'r' };
 const NOTE =
-  "Only what is on the shelf at the store you pick is listed. Colours are listed separately for men's and women's sizes — tap a colour to see it, and the sizes we have left. Prices are list prices in Thai baht.";
+  "Only what is on the shelf in Bangkok right now is listed. Each colour shows which store has it and the sizes left there. Colours are listed separately for men's and women's sizes — tap one to see it. Prices are list prices in Thai baht.";
 const asOf = new Date(STOCK_AS_OF).toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -99,34 +99,57 @@ function Img({ src, alt = '' }) {
   return src ? <img src={src} alt={alt} loading="lazy" /> : <span className="lu-ph">{L.noImg}</span>;
 }
 
-function Price({ cw }) {
+// Which of the two stores has this colourway, shown next to the list price.
+function StoreTags({ code }) {
+  const ids = storesWith(code);
+  if (!ids.length) return null;
+  return (
+    <span className="lu-at" aria-label={`In stock at ${ids.map((id) => storeById(id).name).join(' and ')}`}>
+      {ids.map((id) => (
+        <span key={id} className={`lu-at__tag lu-at__tag--${id}`}>
+          {storeById(id).short}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Price({ cw, code }) {
   if (cw.price == null)
     return (
       <div className="lu-price">
         <span className="lu-now lu-tbd">{L.priceTBD}</span>
+        {code && <StoreTags code={code} />}
       </div>
     );
   return (
     <div className="lu-price">
       <span className="lu-now">฿{fmt(cw.price)}</span>
       <span className="lu-unit">{L.listPrice}</span>
+      {code && <StoreTags code={code} />}
     </div>
   );
 }
 
-// EU sizes of the selected colourway still on the shelf at the chosen store.
-function Sizes({ code, storeId }) {
-  const sizes = sizesAt(code, storeId);
-  if (!sizes.length) return null;
+// EU sizes still on the shelf, listed store by store.
+function StoreSizes({ code }) {
+  const ids = storesWith(code);
+  if (!ids.length) return null;
   return (
-    <p className="lu-sizes">
-      <span className="lu-sizes__label">On the shelf</span>
-      <span className="lu-sizes__list">{sizes.map((s) => `EU ${s}`).join(' · ')}</span>
-    </p>
+    <ul className="lu-shelf">
+      {ids.map((id) => (
+        <li key={id} className={`lu-shelf__row lu-shelf__row--${id}`}>
+          <span className="lu-shelf__store">{storeById(id).name}</span>
+          <span className="lu-shelf__sizes">
+            {sizesAt(code, id).map((v) => `EU ${v}`).join(' · ')}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function Card({ m, rows, item, onSelect, onOpen, storeId }) {
+function Card({ m, rows, item, onSelect, onOpen }) {
   const cur = item.cw;
   return (
     <article className="lu-card">
@@ -138,8 +161,8 @@ function Card({ m, rows, item, onSelect, onOpen, storeId }) {
         {m.tagline && <p className="lu-tag">{m.tagline}</p>}
         <SwatchRows rows={rows} cur={item} onSelect={onSelect} />
         <Selected item={item} />
-        <Price cw={cur} />
-        <Sizes code={item.code} storeId={storeId} />
+        <Price cw={cur} code={item.code} />
+        <StoreSizes code={item.code} />
         <div className="lu-actions">
           <button className="lu-more" onClick={onOpen}>
             {L.more}
@@ -172,7 +195,7 @@ function RangeList({ rows, want }) {
   );
 }
 
-function Detail({ m, rows, item, onSelect, onClose, storeId, storeName }) {
+function Detail({ m, rows, item, onSelect, onClose }) {
   const cur = item.cw;
   const ref = useRef(null);
   const [img, setImg] = useState(0);
@@ -240,9 +263,9 @@ function Detail({ m, rows, item, onSelect, onClose, storeId, storeName }) {
             <div className="lu-eyebrow">{CATNAME[m.cat]}</div>
             <h3>{m.name}</h3>
           </div>
-          <Price cw={cur} />
-          <Sizes code={item.code} storeId={storeId} />
-          <p className="lu-muted lu-small">At {storeName}, {asOf}</p>
+          <Price cw={cur} code={item.code} />
+          <StoreSizes code={item.code} />
+          <p className="lu-muted lu-small">On the shelf as of {asOf}</p>
           <AskButton model={m} item={item} className="iq-ask--wide" />
           {m.tagline && (
             <p className="lu-lead">
@@ -310,8 +333,6 @@ export default function Lineup() {
   const [sel, setSel] = useState({}); // model name -> selected colourway code
   const [openName, setOpenName] = useState(null);
   const listRef = useRef(null);
-  const { id: storeId, store } = useStore();
-  const inStore = (code) => stockAt(code, storeId) > 0;
 
   // Filtering while scrolled down the list leaves the viewport on similar-looking
   // cards, so bring the top of the filtered list up under the sticky filter bar.
@@ -329,20 +350,20 @@ export default function Lineup() {
     });
   };
 
-  // Models and colours actually on the shelf at the chosen store.
+  // Models and colours actually on the shelf at one of the two stores.
   const carried = useMemo(
     () =>
       LINEUP.map((m) => ({
         ...m,
-        cw: m.cw.filter((cw) => cw.codes.some((code) => stockAt(code, storeId) > 0)),
+        cw: m.cw.filter((cw) => cw.codes.some(inStock)),
       })).filter((m) => m.cw.length),
-    [storeId],
+    [],
   );
 
   const stats = useMemo(() => {
     const ps = carried.flatMap((m) => m.cw.map((c) => c.price)).filter((p) => p != null);
     const pairs = carried.reduce(
-      (a, m) => a + m.cw.reduce((b, c) => b + c.codes.reduce((t, code) => t + stockAt(code, storeId), 0), 0),
+      (a, m) => a + m.cw.reduce((b, c) => b + c.codes.reduce((t, code) => t + pairsOf(code), 0), 0),
       0,
     );
     return {
@@ -352,17 +373,17 @@ export default function Lineup() {
       lo: ps.length ? Math.min(...ps) : 0,
       hi: ps.length ? Math.max(...ps) : 0,
     };
-  }, [carried, storeId]);
+  }, [carried]);
 
   const groups = useMemo(() => {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const match = (m, cw) => {
       if (!gMatch(cw.g, g)) return false;
-      // The colour must exist in the gender the visitor asked for, at this store.
+      // The colour must exist in the gender the visitor asked for, in some store.
       const anyGender = ['M', 'W', 'K'].some((gg) => {
         if (g !== 'all' && g !== gg) return false;
         const code = codeFor(cw, gg);
-        return code && stockAt(code, storeId) > 0;
+        return !!code && inStock(code);
       });
       if (!anyGender) return false;
       if (!words.length) return true;
@@ -378,20 +399,22 @@ export default function Lineup() {
         .map((m) => ({ m, cws: m.cw.filter((cw) => match(m, cw)) }))
         .filter((x) => x.cws.length),
     })).filter((x) => x.items.length);
-  }, [carried, g, q, storeId]);
+  }, [carried, g, q]);
 
   const nM = groups.reduce((a, x) => a + x.items.length, 0);
   const nC = groups.reduce((a, x) => a + x.items.reduce((b, i) => b + i.cws.length, 0), 0);
   const pick = (name, it) => setSel((s) => ({ ...s, [name]: { code: it.cw.code, g: it.g } }));
   const openModel = openName && carried.find((m) => m.name === openName);
-  const openRows = openModel && genderRows(openModel.cw, 'all', inStore);
+  const openRows = openModel && genderRows(openModel.cw, 'all', inStock);
 
   return (
     <section className="section lu" id="lineup">
       <div className="container">
         <header className="lu-top">
           <div>
-            <p className="lu-eyebrow">In stock now · {store.name}, Bangkok</p>
+            <p className="lu-eyebrow">
+              In stock now · {STORES.map((s) => s.name).join(' & ')}, Bangkok
+            </p>
             <h2 className="h-section">Lineup</h2>
             <p className="lu-tabnote">{NOTE}</p>
           </div>
@@ -417,13 +440,17 @@ export default function Lineup() {
           </div>
         </header>
 
-        <div className="lu-storebar">
-          <StoreSwitch onPick={() => setOpenName(null)} />
-          <p className="lu-asof">
-            Stock at <b>{store.name}</b> as of {asOf}. Sizes move fast — message us on Line to
-            check before you travel.
-          </p>
-        </div>
+        <p className="lu-asof">
+          Shelf stock as of {asOf}. Each colour is tagged{' '}
+          {STORES.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && ' or '}
+              <span className={`lu-at__tag lu-at__tag--${s.id}`}>{s.short}</span>
+            </span>
+          ))}{' '}
+          for the store that has it. Sizes move fast — message us on Line to check before you
+          travel.
+        </p>
 
         <div className="lu-bar" role="toolbar">
           <div className="lu-seg">
@@ -459,7 +486,7 @@ export default function Lineup() {
               </h3>
               <div className="lu-grid">
                 {items.map(({ m, cws }) => {
-                  const rows = genderRows(cws, g, inStore);
+                  const rows = genderRows(cws, g, inStock);
                   return (
                     <Card
                       key={m.name}
@@ -468,7 +495,6 @@ export default function Lineup() {
                       item={pickItem(rows, sel[m.name])}
                       onSelect={(it) => pick(m.name, it)}
                       onOpen={() => setOpenName(m.name)}
-                      storeId={storeId}
                     />
                   );
                 })}
@@ -488,8 +514,6 @@ export default function Lineup() {
           item={pickItem(openRows, sel[openModel.name])}
           onSelect={(it) => pick(openModel.name, it)}
           onClose={() => setOpenName(null)}
-          storeId={storeId}
-          storeName={store.name}
         />
       )}
     </section>

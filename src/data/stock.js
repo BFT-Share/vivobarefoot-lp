@@ -52,3 +52,26 @@ export function sizesAt(code, store) {
   const sizes = STOCK[code]?.[store];
   return sizes ? Object.keys(sizes).sort((a, b) => Number(a) - Number(b)) : [];
 }
+
+/** Store ids that have the product code on the shelf, in STORES order. */
+export function storesWith(code) {
+  const at = STOCK[code];
+  if (!at) return [];
+  return ['kv', 'clp'].filter((id) => stockAt(code, id) > 0);
+}
+
+/** True when any store has the code on the shelf. */
+export function inStock(code) {
+  return storesWith(code).length > 0;
+}
+
+/** Total pairs of a code across every store. */
+export function pairsOf(code) {
+  return storesWith(code).reduce((a, id) => a + stockAt(code, id), 0);
+}
+
+/** EU sizes of a code on the shelf at any store, low to high, de-duplicated. */
+export function sizesAnywhere(code) {
+  const all = storesWith(code).flatMap((id) => sizesAt(code, id));
+  return [...new Set(all)].sort((a, b) => Number(a) - Number(b));
+}

@@ -1368,43 +1368,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* Store switch — shared by the lineup and the visit section. */
-.storesw {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, .07);
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.storesw::-webkit-scrollbar {
-  display: none;
-}
-
-.storesw button {
-  flex: 0 0 auto;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  padding: 9px 20px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .01em;
-  color: #5b635d;
-  white-space: nowrap;
-}
-
-.storesw button[aria-pressed='true'] {
-  background: #171a18;
-  color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
-}
-
 .store__head {
   display: flex;
   flex-wrap: wrap;
@@ -1417,10 +1380,35 @@
   margin: 0;
 }
 
+/* One block per store, stacked down the section. */
+.store__block + .store__block {
+  margin-top: 64px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.store__name {
+  margin: 36px 0 0;
+}
+
+.store__name h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.05;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+}
+
 .store__full {
-  margin: 20px 0 0;
+  margin: 6px 0 0;
   font-size: 15px;
   font-weight: 600;
+  color: var(--muted, #5b635d);
+}
+
+.store__block .store__grid {
+  margin-top: 8px;
 }
 
 .store__grid {
