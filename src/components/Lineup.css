@@ -34,11 +34,17 @@
 /* Store switch + stock date, above the sticky filter bar */
 /* Store badge — sits above the sizes that store still has. Set in the body
    face, like the Ask on LINE button next to it, so it reads at a glance. */
+/* Both badges are the width of the shorter name, so the sizes under them
+   start on the same line; Central LP's longer name is set smaller to fit. */
 .lu-at__tag {
   display: inline-block;
+  box-sizing: border-box;
+  width: 74px;
+  text-align: center;
   font-size: 13px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
-  padding: 5px 12px; border-radius: 999px; color: #fff;
+  padding: 5px 10px; border-radius: 999px; color: #fff;
 }
+.lu-at__tag--clp { font-size: 11.5px; }
 
 .lu-foot { margin: 28px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--lu-muted); }
 .lu-at__tag--kv { background: #1d7a54; }
