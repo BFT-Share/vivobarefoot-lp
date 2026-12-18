@@ -9,6 +9,28 @@ export const CONTACT = {
   shopUrl: 'https://barefootinc.jp',
 };
 
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/**
+ * Collapse a store's per-day hours into the runs a sign would show:
+ * "Every day" when all seven match, else "Monday - Thursday" and so on.
+ * The data stays per-day so the opening-hours schema keeps every day.
+ */
+export function hourRuns(hours) {
+  const time = Object.fromEntries(hours.map((h) => [h.day, h.time]));
+  const runs = [];
+  for (const day of WEEK.filter((d) => time[d])) {
+    const last = runs[runs.length - 1];
+    if (last && last.time === time[day]) last.days.push(day);
+    else runs.push({ time: time[day], days: [day] });
+  }
+  if (runs.length === 1) return [{ label: 'Every day', time: runs[0].time }];
+  return runs.map((r) => ({
+    label: r.days.length === 1 ? r.days[0] : `${r.days[0]} \u2013 ${r.days[r.days.length - 1]}`,
+    time: r.time,
+  }));
+}
+
 export const STORES = [
   {
     id: 'kv',

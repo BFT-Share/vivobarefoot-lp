@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CONTACT, STORES } from '../data/stores';
+import { CONTACT, hourRuns, STORES } from '../data/stores';
 import Modal from './Modal';
 
 function StoreBlock({ store, onPhoto }) {
@@ -33,9 +33,9 @@ function StoreBlock({ store, onPhoto }) {
               <dt>Opening hours</dt>
               <dd>
                 <ul className="store__hours">
-                  {store.hours.map((h) => (
-                    <li key={h.day}>
-                      <span>{h.day}</span>
+                  {hourRuns(store.hours).map((h) => (
+                    <li key={h.label}>
+                      <span>{h.label}</span>
                       <span>{h.time}</span>
                     </li>
                   ))}

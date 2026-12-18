@@ -112,17 +112,19 @@ function Price({ cw }) {
 }
 
 // EU sizes still on the shelf, under the badge of the store that has them.
+/** "EU 41, 42, 43" - the unit reads once and the rest follow it. */
+function sizeList(sizes) {
+  return sizes.length ? `EU ${sizes.join(', ')}` : '';
+}
+
 function StoreSizes({ code }) {
   const ids = storesWith(code);
-  if (!ids.length) return null;
   return (
     <ul className="lu-shelf">
       {ids.map((id) => (
         <li key={id} className="lu-shelf__row">
           <span className={`lu-at__tag lu-at__tag--${id}`}>{storeById(id).short}</span>
-          <span className="lu-shelf__sizes">
-            {sizesAt(code, id).map((v) => `EU ${v}`).join(' · ')}
-          </span>
+          <span className="lu-shelf__sizes">{sizeList(sizesAt(code, id))}</span>
         </li>
       ))}
     </ul>
