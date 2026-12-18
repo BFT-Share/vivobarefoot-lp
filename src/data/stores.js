@@ -90,7 +90,7 @@ export const STORES = [
         key: 'map',
         src: '/img/store-map-clp.jpg',
         label: 'Floor map',
-        ratio: 2000 / 1348,
+        ratio: 1536 / 1024,
         alt: 'Central Ladprao 3rd floor plan showing where we are, opposite the Central sign',
       },
     ],
