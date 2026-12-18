@@ -58,7 +58,7 @@ export const STORES = [
     name: 'Central Ladprao',
     label: 'Central Ladprao',
     short: 'Central LP',
-    full: 'VIVOBAREFOOT is here — Central Ladprao, 3rd floor',
+    full: '3rd floor',
     area: 'Chatuchak',
     address:
       '3rd Floor, Central Ladprao (Department Store), 1693 Chatuchak, Bangkok 10900 — opposite the Central sign at the Department Store entrance, between the sports zone and the jewellery counters.',
