@@ -3,7 +3,7 @@
 // Keys are Vivobarefoot product codes (209xxx = women's, 309xxx = men's),
 // values are EU size -> pairs on the shelf at that store.
 // Refresh by re-reading the dashboard; see README.
-export const STOCK_AS_OF = '2026-12-17';
+export const STOCK_AS_OF = '2026-12-18';
 
 export const STOCK = {
   '105099-01': { kv: { 30: 1, 31: 1, 32: 1, 33: 1, 34: 1 } },
@@ -32,7 +32,8 @@ export const STOCK = {
   '309253-03': { kv: { 40: 1, 41: 1, 42: 1, 43: 1, 44: 1, 45: 1 } },
   '309253-04': { kv: { 41: 2, 42: 4, 43: 3, 44: 2 }, clp: { 41: 2, 42: 2, 43: 2, 44: 1 } },
   '309253-05': { kv: { 41: 1, 42: 1 } },
-  '309305-01': { kv: { 42: 2, 43: 2, 44: 1, 45: 1 }, clp: { 40: 1, 42: 1, 43: 1, 44: 1, 45: 1 } },
+  '309305-01': { kv: { 45: 1 }, clp: { 40: 1, 45: 1 } },
+  '309646-02': { kv: { 42: 2, 43: 2, 44: 1 }, clp: { 42: 1, 43: 1, 44: 1 } },
   '309553-01': { kv: { 40: 1, 43: 1, 45: 1 } },
   '309576-03': { kv: { 40: 1, 42: 2, 43: 1, 44: 1, 45: 1, 46: 1 }, clp: { 41: 1, 44: 1, 45: 1 } },
   '309600-01': { kv: { 43: 1 } },

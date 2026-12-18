@@ -579,6 +579,77 @@ export const LINEUP = [
     ]
   },
   {
+    "name": "MOTUS FLEX NATURAL",
+    "cat": "training",
+    "tagline": "The ultimate flexible barefoot trainer",
+    "intro": "The Motus Flex Natural is the same freedom and flexibility you love about the Motus Flex, now with more natural materials. It keeps the ultra-flexible, stripped-back design for primal movement, calisthenics and bodyweight training, with natural yarns and an outsole made using 50% natural rubber. Closer to nature, without compromising performance.",
+    "feats": [
+      {
+        "t": "Motus Flex outsole",
+        "d": "Two-part flex for maximum mobility and heightened underfoot sensory feedback."
+      },
+      {
+        "t": "Natural rubber outsole",
+        "d": "Made using 50% natural rubber, so the sole that bends with you leans on nature rather than new plastic."
+      },
+      {
+        "t": "Knitted sock upper",
+        "d": "A single-piece upper made from natural yarns wraps the foot in adaptive comfort, with no seams to press on it."
+      },
+      {
+        "t": "Ortholite insole",
+        "d": "The Ortholite Performance insole is made of 98% recycled polyurethane foam, which helps reduce waste and the use of virgin plastics."
+      }
+    ],
+    "en": {
+      "d": "A single-piece knitted sock upper made from natural yarns wraps your foot in adaptive comfort, while the thin, decoupled outsole bends and flexes in every direction. Designed to let your feet move unhindered, the Motus Flex Natural delivers a barefoot-inspired feel when you can't go fully barefoot.",
+      "out": "Motus Flex Outsole",
+      "sole": "",
+      "tread": "",
+      "wM": "270",
+      "wW": "",
+      "fit": "True to size"
+    },
+    "weight": {
+      "g": "M",
+      "eu": "42",
+      "grams": "270"
+    },
+    "note": null,
+    "range": [
+      {
+        "name": "Obsidian",
+        "W": "stock",
+        "M": "stock"
+      }
+    ],
+    "range_note": null,
+    "jp_url": null,
+    "gl_url": {
+      "W": "https://www.vivobarefoot.com/rw/motus-flex-natural-womens",
+      "M": "https://www.vivobarefoot.com/rw/motus-flex-natural-mens"
+    },
+    "cw": [
+      {
+        "code": "209646-02 / 309646-02",
+        "codes": [
+          "209646-02",
+          "309646-02"
+        ],
+        "g": "MW",
+        "price": 7480,
+        "colour": "Obsidian",
+        "imgs": [
+          "/lineup/309646-02_side.jpg",
+          "/lineup/309646-02_pair.jpg",
+          "/lineup/309646-02_back.jpg",
+          "/lineup/309646-02_inside.jpg"
+        ],
+        "status": "stock"
+      }
+    ]
+  },
+  {
     "name": "SENSUS II",
     "cat": "everyday",
     "tagline": "Connect with the Earth. Grounding footwear rooted in ancestral wisdom",
