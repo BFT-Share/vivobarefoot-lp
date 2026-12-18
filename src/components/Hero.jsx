@@ -1,4 +1,4 @@
-import { STORE, scrollToId } from '../lib/nav';
+import { scrollToId } from '../lib/nav';
 
 export default function Hero() {
   return (
@@ -17,15 +17,18 @@ export default function Hero() {
           alt="VIVOBAREFOOT"
           width="300"
         />
-        <p className="hero__badge">Now in store · K Village, Bangkok</p>
+        <p className="hero__badge">
+          <span className="hero__badgeDot" aria-hidden="true" />
+          Now in store · K Village &amp; Central Ladprao, Bangkok
+        </p>
         <h1 className="hero__title">Free your feet</h1>
         <p className="hero__store">
-          VIVOBAREFOOT is available at our <b>K Village store</b> on Sukhumvit soi 26 (around 1km from BTS Phrom Phong station). Come in and try
-          them on.
+          VIVOBAREFOOT is available at our <b>K Village</b> store on Sukhumvit soi 26 and at{' '}
+          <b>Central Ladprao</b>, 3rd floor. Come in and try them on.
         </p>
         <div className="hero__cta">
-          <a className="btn btn--light" href={STORE.maps} target="_blank" rel="noopener noreferrer">
-            Open in Maps
+          <a className="btn btn--light" href="#visit" onClick={(e) => scrollToId(e, 'visit')}>
+            Find a store
           </a>
           <a className="btn btn--ghost" href="#lineup" onClick={(e) => scrollToId(e, 'lineup')}>
             See models in store

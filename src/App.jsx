@@ -14,20 +14,20 @@ import './App.css';
 
 export default function App() {
   return (
-    <InquiryProvider>
-      <Header />
-      <main>
-        <Hero />
-        <Lineup />
-        <Activity />
-        <Benefits />
-        <FitFeelFlex />
-        <Store />
-        <FAQ />
-      </main>
-      <Footer />
-      <LineButton />
-      <Analytics />
-    </InquiryProvider>
+      <InquiryProvider>
+        <Header />
+        <main>
+          <Hero />
+          <Lineup />
+          <Activity />
+          <Benefits />
+          <FitFeelFlex />
+          <Store />
+          <FAQ />
+        </main>
+        <Footer />
+        <LineButton />
+        <Analytics />
+      </InquiryProvider>
   );
 }

@@ -31,6 +31,26 @@
 .lu-stat b { display: block; font-family: var(--lu-display); font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .lu-stat span { font-size: 12px; color: var(--lu-muted); }
 
+/* Store switch + stock date, above the sticky filter bar */
+/* Store badge — sits above the sizes that store still has. Set in the body
+   face, like the Ask on LINE button next to it, so it reads at a glance. */
+.lu-at__tag {
+  display: inline-block;
+  font-size: 13px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+  padding: 5px 12px; border-radius: 999px; color: #fff;
+}
+
+.lu-foot { margin: 28px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--lu-muted); }
+.lu-at__tag--kv { background: #1d7a54; }
+.lu-at__tag--clp { background: #1668a8; }
+
+/* EU sizes left, store by store. */
+.lu-shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lu-shelf__row { display: grid; justify-items: start; gap: 5px; }
+.lu-shelf__sizes { font-family: var(--lu-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* EU sizes still on the shelf for the selected colourway */
+
 .lu-bar { position: sticky; top: 92px; z-index: 5; background: var(--lu-bg); border-top: 2px solid var(--lu-ink); border-bottom: 1px solid var(--lu-line); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 .lu-seg { display: inline-flex; background: var(--lu-sunk); border-radius: 8px; padding: 3px; gap: 2px; }
 .lu-seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--lu-muted); white-space: nowrap; }
@@ -132,6 +152,31 @@
 
 /* LINE inquiry button on cards / detail */
 .lu-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Line the cards up row by row, so price, store tags and sizes sit at the
+   same height across a row however long a name wraps or how many swatches
+   a model has. The card and its body become subgrids of .lu-grid, which
+   gives every card the same eight tracks: photo, name, tagline, swatches,
+   colour, price, shelf, actions. Without subgrid the flex layout above
+   still holds; only the alignment between cards is lost. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    .lu-card {
+      display: grid;
+      grid-row: span 8;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .lu-body {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 10px;
+    }
+    .lu-shelf { align-content: start; }
+    .lu-actions { margin-top: 0; align-self: end; }
+  }
+}
 .lu-actions .lu-more { margin-top: 0; }
 .iq-ask { border: 1px solid #06c755; background: #06c755; color: #fff !important; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; font-weight: 600; }
 .iq-ask:hover { background: #05a948; border-color: #05a948; }
