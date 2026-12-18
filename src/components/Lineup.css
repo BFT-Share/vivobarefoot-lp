@@ -32,15 +32,15 @@
 .lu-stat span { font-size: 12px; color: var(--lu-muted); }
 
 /* Store switch + stock date, above the sticky filter bar */
-.lu-asof { margin: 0 0 14px; font-size: 12.5px; line-height: 1.7; color: var(--lu-muted); max-width: 640px; }
-
-/* Store badge — sits above the sizes that store still has. */
+/* Store badge — sits above the sizes that store still has. Set in the body
+   face, like the Ask on LINE button next to it, so it reads at a glance. */
 .lu-at__tag {
   display: inline-block;
-  font-family: var(--lu-mono); font-size: 10px; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
-  padding: 4px 10px; border-radius: 999px; color: #fff;
+  font-size: 13px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+  padding: 5px 12px; border-radius: 999px; color: #fff;
 }
+
+.lu-foot { margin: 28px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--lu-muted); }
 .lu-at__tag--kv { background: #1d7a54; }
 .lu-at__tag--clp { background: #1668a8; }
 

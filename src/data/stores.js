@@ -68,7 +68,7 @@ export const STORES = [
     phoneHref: 'tel:+66889842485',
     maps: 'https://maps.app.goo.gl/mKLEqB8ZZoYkF2t26',
     mapEmbed:
-      'https://www.google.com/maps?q=13.8171346,100.5615141&z=18&output=embed',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1938.4!2d100.5615141!3d13.8171346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29dace32b2b33%3A0x32640ae08954c3fe!2sVIVOBAREFOOT%20Central%20Ladprao!5e0!3m2!1sen!2sth!4v1766000000000!5m2!1sen!2sth',
     hours: [
       { day: 'Sunday', time: '10:00 – 21:30' },
       { day: 'Monday', time: '10:00 – 21:30' },

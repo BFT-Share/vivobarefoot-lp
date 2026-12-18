@@ -17,7 +17,10 @@ export default function Hero() {
           alt="VIVOBAREFOOT"
           width="300"
         />
-        <p className="hero__badge">Now in store · K Village &amp; Central Ladprao, Bangkok</p>
+        <p className="hero__badge">
+          <span className="hero__badgeDot" aria-hidden="true" />
+          Now in store · K Village &amp; Central Ladprao, Bangkok
+        </p>
         <h1 className="hero__title">Free your feet</h1>
         <p className="hero__store">
           VIVOBAREFOOT is available at our <b>K Village</b> store on Sukhumvit soi 26 and at{' '}

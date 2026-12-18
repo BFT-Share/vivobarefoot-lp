@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LINEUP, LINEUP_TEXT as L } from '../data/lineup';
 import { STOCK_AS_OF, inStock, pairsOf, sizesAt, storesWith } from '../data/stock';
-import { STORES, storeById } from '../data/stores';
+import { storeById } from '../data/stores';
 import { AskButton } from './Inquiry';
 import './Lineup.css';
 
@@ -18,8 +18,6 @@ const GENDERS = [
   { v: 'K', label: GLABEL.K },
 ];
 const KIND = { stock: 'r' };
-const NOTE =
-  "Only what is on the shelf in Bangkok right now is listed. Each colour shows which store has it and the sizes left there. Colours are listed separately for men's and women's sizes — tap one to see it. Prices are list prices in Thai baht.";
 const asOf = new Date(STOCK_AS_OF).toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -109,7 +107,6 @@ function Price({ cw }) {
   return (
     <div className="lu-price">
       <span className="lu-now">฿{fmt(cw.price)}</span>
-      <span className="lu-unit">{L.listPrice}</span>
     </div>
   );
 }
@@ -395,11 +392,7 @@ export default function Lineup() {
       <div className="container">
         <header className="lu-top">
           <div>
-            <p className="lu-eyebrow">
-              In stock now · {STORES.map((s) => s.name).join(' & ')}, Bangkok
-            </p>
-            <h2 className="h-section">Lineup</h2>
-            <p className="lu-tabnote">{NOTE}</p>
+            <h2 className="h-section">Our lineup</h2>
           </div>
           <div className="lu-stats">
             <div className="lu-stat">
@@ -423,17 +416,6 @@ export default function Lineup() {
           </div>
         </header>
 
-        <p className="lu-asof">
-          Shelf stock as of {asOf}. Sizes are listed under{' '}
-          {STORES.map((s, i) => (
-            <span key={s.id}>
-              {i > 0 && ' or '}
-              <span className={`lu-at__tag lu-at__tag--${s.id}`}>{s.short}</span>
-            </span>
-          ))}{' '}
-          — the store that has them. Sizes move fast — message us on Line to check before you
-          travel.
-        </p>
 
         <div className="lu-bar" role="toolbar">
           <div className="lu-seg">
@@ -488,6 +470,11 @@ export default function Lineup() {
           <p className="lu-empty">{L.empty}</p>
         )}
         </div>
+
+        <p className="lu-foot">
+          Prices are in Thai baht. Shelf stock as of {asOf} — sizes move fast, so message us on
+          Line to check before you travel.
+        </p>
       </div>
 
       {openModel && openRows.length > 0 && (
