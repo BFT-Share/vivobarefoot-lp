@@ -102,13 +102,6 @@ export const STORES = [
     ],
     photos: [
       {
-        key: 'front',
-        src: '/img/store-front-clp.jpg',
-        label: 'Store front',
-        ratio: 951 / 1233,
-        alt: 'Our counter on the 3rd floor of Central Ladprao, Bangkok',
-      },
-      {
         key: 'map',
         src: '/img/store-map-clp.jpg',
         label: 'Floor map',
