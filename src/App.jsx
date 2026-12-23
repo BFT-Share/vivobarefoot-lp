@@ -18,9 +18,9 @@ export default function App() {
         <Header />
         <main>
           <Hero />
+          <Benefits />
           <Lineup />
           <Activity />
-          <Benefits />
           <FitFeelFlex />
           <Store />
           <FAQ />

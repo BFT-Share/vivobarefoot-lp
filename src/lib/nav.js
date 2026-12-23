@@ -1,8 +1,8 @@
 import { CONTACT, STORES } from '../data/stores';
 
 export const NAV = [
-  { id: 'lineup', label: 'Lineup' },
   { id: 'why', label: 'Why Barefoot' },
+  { id: 'lineup', label: 'Lineup' },
   { id: 'visit', label: 'Visit Us' },
   { id: 'faq', label: 'FAQ' },
 ];
