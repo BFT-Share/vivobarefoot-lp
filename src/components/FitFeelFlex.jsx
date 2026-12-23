@@ -4,7 +4,7 @@ const PILLARS = [
     lede: 'Natural fit supports',
     title: 'Balance and posture',
     img: '/img/fit.jpg',
-    copy: 'A wide, foot-shaped toe box lets your toes splay and play, supporting a stable foundation. That encourages better posture, helps reduce joint pain, and promotes balance for every walk, hike, run and workout.',
+    copy: 'A wide, foot-shaped toe box lets your toes splay and play, supporting a stable foundation. That encourages better posture and promotes balance for every walk, hike, run and workout.',
   },
   {
     key: 'Feel',
